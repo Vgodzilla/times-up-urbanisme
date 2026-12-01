@@ -1,0 +1,22 @@
+{
+  "name": "times-up-urbanisme-territoires",
+  "version": "3.0.0",
+  "description": "Time's Up Urbanisme & Territoires – jeu pédagogique multijoueur (site statique GitHub Pages + base Supabase)",
+  "type": "module",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build:supabase": "node scripts/build-supabase.js",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/unit.test.js tests/api.test.js tests/security.test.js tests/qr.test.js",
+    "test:sql": "bash supabase/tests/run.sh",
+    "e2e:install": "playwright install chromium",
+    "test:e2e": "node --disable-warning=ExperimentalWarning tests/e2e-supabase.js",
+    "serve:local": "echo \"Voir DEPLOIEMENT_SUPABASE.md : ouvrez public/ derrière un serveur statique après avoir renseigné public/config.js\""
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}

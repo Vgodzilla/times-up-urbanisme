@@ -1,0 +1,7 @@
+node_modules
+tests
+docs
+.git
+.github
+data/*.sqlite*
+*.zip

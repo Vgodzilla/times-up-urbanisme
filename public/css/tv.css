@@ -1,0 +1,127 @@
+/* ==========================================================================
+   Écran TV / vidéoprojecteur – 16:9, lecture à distance.
+   Tout est dimensionné en « em » : 1 em = 1 % de la largeur du canevas 16:9 (100 em × 56,25 em),
+   ce qui garantit la même mise en page de 1280×720 à 3840×2160, quelle que soit la fenêtre.
+   Aucune information sensible : l'écran ne reçoit jamais le terme à deviner (vue publique du serveur).
+   ========================================================================== */
+body.tv-body { background: var(--white); overflow: hidden; height: 100vh; width: 100vw; }
+.tv-viewport { width: 100vw; height: 100vh; display: grid; place-items: center; background: var(--white); cursor: default; }
+.tv-viewport.idle { cursor: none; }
+.tv { width: 100em; height: 56.25em; font-size: min(1vw, 1.7778vh); color: var(--navy); display: grid; grid-template-rows: auto 1fr; padding: 2.4em 3.4em 2.6em; gap: 1.6em; position: relative; }
+.tv h1, .tv h2, .tv h3 { color: var(--navy); }
+.tv svg.ic { stroke-width: 1.9; }
+
+.tv-top { display: flex; align-items: center; justify-content: space-between; gap: 2em; }
+.tv-brand { display: flex; align-items: center; gap: 1em; }
+.tv-brand .mark { width: 3.6em; height: 3.6em; border-radius: 1.1em; background: var(--pink); display: grid; place-items: center; font-size: 1em; }
+.tv-brand .mark .ic { font-size: 2.2em; color: var(--navy); }
+.tv-brand b { font-size: 1.7em; font-weight: 850; line-height: 1.05; display: block; }
+.tv-brand span { font-size: 1.15em; font-weight: 650; color: var(--navy-2); }
+.tv-round { display: flex; align-items: center; gap: 1.2em; background: var(--blue-100); border-radius: 999px; padding: .7em 1.6em; font-size: 1.5em; font-weight: 800; }
+.tv-round .steps { display: flex; gap: .4em; }
+.tv-round .steps i { width: 1.6em; height: .45em; border-radius: 1em; background: var(--white); }
+.tv-round .steps i.on { background: var(--navy); } .tv-round .steps i.done { background: var(--blue); }
+.tv-conn { display: flex; align-items: center; gap: .7em; font-size: 1.15em; font-weight: 700; color: var(--navy-2); min-width: 10em; justify-content: flex-end; }
+.tv-conn .dot { width: .9em; height: .9em; }
+.tv-conn.lost { color: var(--pink-ink); }
+
+.tv-stage { min-height: 0; display: grid; animation: tv-in .55s ease-out both; }
+@keyframes tv-in { from { opacity: 0; transform: translateY(1.2em); } to { opacity: 1; transform: none; } }
+
+.tv-eyebrow { text-transform: uppercase; letter-spacing: .16em; font-weight: 800; font-size: 1.3em; color: var(--navy-2); display: flex; align-items: center; gap: .7em; }
+.tv-eyebrow::before { content: ''; width: 2em; height: .35em; border-radius: 1em; background: var(--pink-600); }
+.tv-title { font-size: 5.2em; font-weight: 850; line-height: 1.04; letter-spacing: -.02em; }
+.tv-lead { font-size: 2.1em; line-height: 1.35; color: var(--navy-2); font-weight: 550; }
+
+.tv-panel { background: var(--blue-50); border-radius: 2em; padding: 1.8em 2.2em; }
+.tv-panel.blue { background: var(--blue-100); }
+.tv-panel.sage { background: var(--sage-100); }
+.tv-panel.pink { background: var(--pink-100); }
+.tv-panel h3 { font-size: 1.6em; text-transform: uppercase; letter-spacing: .1em; margin-bottom: .6em; color: var(--navy-2); }
+
+/* salle d'attente */
+.tv-lobby { grid-template-columns: 1.25fr 1fr; gap: 3em; align-items: center; }
+.tv-lobby .join { display: grid; gap: 1.2em; }
+.tv-code { font-size: 9em; font-weight: 900; letter-spacing: .14em; line-height: 1; background: var(--sage); border-radius: .2em; padding: .08em .2em .08em calc(.2em + .14em); display: inline-block; width: max-content; color: var(--navy); }
+.tv-url { font-size: 2.1em; font-weight: 700; color: var(--navy-2); overflow-wrap: anywhere; }
+.tv-lobby .side { display: grid; gap: 1.4em; justify-items: center; }
+.tv-qr { width: 17em; background: var(--white); border: .25em solid var(--blue-100); border-radius: 1.4em; padding: .8em; }
+.tv-qr svg { display: block; width: 100%; height: auto; }
+.tv-teamstat { display: flex; align-items: center; gap: 1.2em; font-size: 2em; font-weight: 800; padding: .7em 1.1em; border-radius: 1.2em; background: var(--blue-50); width: 100%; }
+.tv-teamstat small { font-size: .65em; font-weight: 650; color: var(--navy-2); margin-left: auto; }
+.tv-badge { width: 1.9em; height: 1.9em; border-radius: .55em; display: grid; place-items: center; color: var(--white); font-weight: 850; flex: none; }
+.tv-badge.t1 { background: var(--t1); } .tv-badge.t2 { background: var(--t2); }
+
+/* introduction de manche */
+.tv-intro { grid-template-rows: auto 1fr; gap: 1.6em; align-content: center; }
+.tv-intro .head { display: grid; grid-template-columns: auto 1fr; gap: 2.4em; align-items: center; }
+.tv-intro .big-ic { font-size: 9em; color: var(--navy); background: var(--pink); border-radius: 50%; padding: .18em; box-sizing: content-box; stroke-width: 1.5; }
+.tv-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6em; }
+.tv-rule { display: flex; gap: .8em; align-items: flex-start; font-size: 1.8em; line-height: 1.3; font-weight: 600; margin-bottom: .55em; }
+.tv-rule .ic { font-size: 1.3em; flex: none; margin-top: .05em; stroke-width: 2.6; }
+.tv-panel.sage .ic { color: var(--sage-600); } .tv-panel.pink .ic { color: var(--pink-600); }
+
+/* tour */
+.tv-turn { grid-template-columns: 1.5fr 1fr; gap: 2.4em; }
+.tv-turn .main { display: grid; grid-template-rows: auto 1fr auto; gap: 1em; background: var(--blue-100); border-radius: 2.4em; padding: 2em 2.6em; text-align: center; position: relative; overflow: hidden; }
+.tv-turn .who { display: inline-flex; align-items: center; justify-content: center; gap: .8em; font-size: 3.2em; font-weight: 850; }
+.tv-turn .who .tv-badge { font-size: .8em; }
+.tv-clock { font-size: 15em; font-weight: 900; line-height: .9; font-variant-numeric: tabular-nums; letter-spacing: -.02em; align-self: center; }
+.tv-clock.low { color: var(--pink-ink); }
+.tv-bar { height: 1.4em; border-radius: 1em; background: var(--white); overflow: hidden; }
+.tv-bar > i { display: block; height: 100%; background: var(--navy-2); transform-origin: left; border-radius: 1em; }
+.tv-bar.low > i { background: var(--pink-600); }
+.tv-side { display: grid; grid-template-rows: 1fr 1fr auto; gap: 1.2em; }
+.tv-score { background: var(--blue-50); border-radius: 2em; padding: 1.2em 1.8em; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1em; border: .22em solid transparent; }
+.tv-score.on { border-color: var(--pink-600); background: var(--pink-100); }
+.tv-score .name { font-size: 2.2em; font-weight: 800; }
+.tv-score .pts { font-size: 6em; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+.tv-score .badge-big { font-size: 1.6em; }
+.tv-mini { display: grid; gap: .5em; font-size: 1.5em; font-weight: 700; }
+.tv-mini .row2 { display: flex; justify-content: space-between; }
+.tv-mini .tv-bar { height: .8em; background: var(--blue-100); }
+.tv-pause { position: absolute; inset: 0; background: rgba(228, 237, 243, .97); display: grid; place-items: center; align-content: center; gap: .5em; }
+.tv-pause .ic { font-size: 8em; color: var(--pink-600); }
+.tv-pause b { font-size: 6em; font-weight: 900; }
+
+/* entre deux tours / fin de manche */
+.tv-between { grid-template-columns: 1.1fr 1fr; gap: 2.6em; align-items: center; }
+.tv-between .l { display: grid; gap: 1.2em; }
+.tv-between .r { display: grid; gap: 1.2em; }
+.tv-chips { display: flex; flex-wrap: wrap; gap: .6em; }
+.tv-chip { background: var(--sage); border-radius: 999px; padding: .35em 1em; font-size: 1.7em; font-weight: 700; }
+.tv-recap-note { font-size: 1.5em; color: var(--navy-2); }
+
+/* résultats */
+.tv-final { grid-template-columns: 1fr 1.1fr; gap: 2.6em; align-items: center; }
+.tv-final .l { display: grid; gap: 1.2em; justify-items: start; }
+.tv-final .trophy { font-size: 10em; color: var(--pink-ink); stroke-width: 1.4; }
+.tv-bigs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4em; }
+.tv-big { border-radius: 2em; padding: 1.2em 1em; text-align: center; background: var(--blue-50); }
+.tv-big.win { background: var(--pink); border: .22em solid var(--pink-600); }
+.tv-big .lbl { font-size: 2em; font-weight: 800; }
+.tv-big .n { font-size: 10em; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+.tv-table { width: 100%; border-collapse: collapse; font-size: 1.7em; }
+.tv-table th { text-align: center; font-size: .65em; text-transform: uppercase; letter-spacing: .1em; color: var(--navy-2); padding: .4em; }
+.tv-table td { text-align: center; padding: .5em; border-top: .08em solid var(--blue-100); font-weight: 700; font-variant-numeric: tabular-nums; }
+.tv-table td:first-child, .tv-table th:first-child { text-align: left; }
+
+/* débrief collectif */
+.tv-debrief { grid-template-rows: auto 1fr; gap: 1.4em; align-content: start; }
+.tv-debrief .head { display: flex; align-items: center; gap: 1.6em; }
+.tv-debrief .head .ic { font-size: 5em; color: var(--navy); background: var(--sage); border-radius: 1.2em; padding: .25em; box-sizing: content-box; stroke-width: 1.6; }
+.tv-debrief .term { font-size: 6.2em; font-weight: 900; line-height: 1.02; letter-spacing: -.02em; }
+.tv-debrief .count { margin-left: auto; font-size: 1.8em; font-weight: 800; color: var(--navy-2); }
+.tv-debrief .blocks { display: grid; grid-template-columns: 1.2fr 1.2fr .8fr; gap: 1.6em; align-items: stretch; }
+.tv-debrief .blk p { font-size: 2.05em; line-height: 1.38; font-weight: 550; color: var(--navy); }
+.tv-debrief .blk.job p { font-weight: 800; }
+
+/* bouton plein écran */
+.tv-fs { position: fixed; right: 1.4vw; bottom: 1.4vw; z-index: 20; display: inline-flex; align-items: center; gap: .6em; font-size: 16px; min-height: 48px; padding: 8px 18px; border-radius: 999px; background: var(--blue-100); color: var(--navy); font-weight: 750; border: 2px solid var(--blue); transition: opacity .4s; }
+.tv-viewport.idle .tv-fs { opacity: 0; pointer-events: none; }
+
+/* page de saisie du code (TV sans code) */
+.tv-entry { display: grid; place-items: center; width: 100vw; min-height: 100vh; padding: 24px; }
+.tv-entry .box { max-width: 560px; width: 100%; display: grid; gap: 20px; text-align: center; }
+
+@media (prefers-reduced-motion: reduce) { .tv-stage { animation: none; } }

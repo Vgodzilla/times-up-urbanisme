@@ -1,0 +1,44 @@
+name: Tests
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  sql:
+    name: Tests SQL (PostgreSQL 16) et génération
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Les fichiers générés sont à jour
+        run: |
+          node scripts/build-supabase.js
+          git diff --exit-code supabase/setup.sql supabase/02_cartes.sql public/meta.json
+      - name: PostgreSQL 16 + tests moteur
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-16 postgresql-contrib || sudo apt-get install -y -qq postgresql postgresql-contrib
+          sudo pg_ctlcluster $(ls /usr/lib/postgresql | sort -n | tail -1) main start || true
+          sudo -u postgres bash supabase/tests/run.sh
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+
+  e2e:
+    name: Parcours complet navigateur (émulateur local de l'API) – ${{ matrix.browser }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: { browser: [chromium, firefox, webkit] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql postgresql-contrib python3-opencv || true
+      - run: sudo pg_ctlcluster $(ls /usr/lib/postgresql | sort -n | tail -1) main start || true
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: sudo -E env "PATH=$PATH" BROWSER=${{ matrix.browser }} node --disable-warning=ExperimentalWarning tests/e2e-supabase.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: captures-${{ matrix.browser }}, path: docs/captures }
