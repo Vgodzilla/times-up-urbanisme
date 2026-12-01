@@ -25,7 +25,7 @@ jobs:
       - run: npm test
 
   e2e:
-    name: Parcours complet navigateur (émulateur local de l'API) – ${{ matrix.browser }}
+    name: "E2E navigateur (API émulée) – ${{ matrix.browser }}"
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -41,4 +41,6 @@ jobs:
       - run: sudo -E env "PATH=$PATH" BROWSER=${{ matrix.browser }} node --disable-warning=ExperimentalWarning tests/e2e-supabase.js
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: captures-${{ matrix.browser }}, path: docs/captures }
+        with:
+          name: captures-${{ matrix.browser }}
+          path: docs/captures
